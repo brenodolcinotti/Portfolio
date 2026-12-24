@@ -50,9 +50,11 @@ h1 .dot{color:var(--accent)}
 .btn.sm{padding:.65rem 1.1rem;font-size:.75rem}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
 .tags span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem;border-top:1px solid var(--line);padding-top:2rem}
-.stats b{display:block;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em;font-weight:500}
-.stats span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:4rem;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stat{display:flex;flex-direction:column;gap:.4rem;padding:1.4rem 1.5rem;background:#0a0b0e}
+.stat-num{display:flex;align-items:baseline;gap:2px;font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--fg)}
+.stat-num em{font-style:normal;font-size:.5em;line-height:1;color:var(--accent)}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.45;letter-spacing:.04em;color:var(--muted);min-height:2.9em}
 .title{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.05;letter-spacing:-.03em;margin:1rem 0 .6rem;font-weight:500}
 .sub{color:var(--muted);max-width:52ch}
 .about{display:grid;grid-template-columns:1.35fr .85fr;gap:3rem;margin-top:3rem;align-items:start}
@@ -123,7 +125,7 @@ footer{position:relative;z-index:2;padding:3rem 6vw;border-top:1px solid var(--l
 .links.open{display:flex}
 .links a{padding:.6rem .4rem}
 .about,.grid3,.grid2,.info,.bars{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr 1fr}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sec{padding:4.5rem 6vw}
 .hero{padding:7.5rem 6vw 4rem}
 }
@@ -163,10 +165,10 @@ footer{position:relative;z-index:2;padding:3rem 6vw;border-top:1px solid var(--l
   </div>
   <div class='tags reveal'><span>Python</span><span>Java</span><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>Docker</span><span>TensorFlow Lite</span><span>Arduino</span></div>
   <div class='stats reveal'>
-    <div><b><span data-count='7'>0</span>+</b><span>projetos desenvolvidos</span></div>
-    <div><b><span data-count='17'>0</span>+</b><span>certificações</span></div>
-    <div><b><span data-count='2'>0</span></b><span>anos de formação técnica</span></div>
-    <div><b><span data-count='1'>0</span></b><span>iniciação científica · cibersegurança</span></div>
+    <div class='stat'><span class='stat-num'><span data-count='7'>0</span><em>+</em></span><span class='stat-label'>projetos desenvolvidos</span></div>
+    <div class='stat'><span class='stat-num'><span data-count='17'>0</span><em>+</em></span><span class='stat-label'>certificações</span></div>
+    <div class='stat'><span class='stat-num'><span data-count='2'>0</span></span><span class='stat-label'>anos de formação técnica</span></div>
+    <div class='stat'><span class='stat-num'><span data-count='1'>0</span></span><span class='stat-label'>iniciação científica · cibersegurança</span></div>
   </div>
 </section>
 
