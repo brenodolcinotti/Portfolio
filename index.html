@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang='pt-BR'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Portfólio — Breno Dolcinotti</title>
+<meta name='description' content='Portfólio de Breno Dolcinotti — analista e desenvolvedor de sistemas. Aplicações web, dados, IA, IoT e automação industrial.'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap' rel='stylesheet'>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08090b;--fg:#e8e8ea;--muted:#9a9aa5;--accent:#c6ff3d;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.03)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);pointer-events:none;z-index:0}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#6ee7ff);box-shadow:0 0 12px rgba(198,255,61,.6)}
+.glow{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;will-change:transform}
+.glow.a{width:640px;height:640px;background:radial-gradient(circle,rgba(198,255,61,.22),transparent 65%);top:-260px;right:-160px}
+.glow.b{width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,.22),transparent 65%);top:40%;left:-240px}
+.cursor{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,61,.08),transparent 70%);transform:translate(-50%,-50%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s}
+@media (pointer:fine){.cursor{opacity:1}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 6vw;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+.nav.scrolled{background:rgba(8,9,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.logo{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--fg);text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:1.4rem}
+.links a{position:relative;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);text-decoration:none;padding-bottom:4px;transition:color .25s}
+.links a:hover{color:var(--fg)}
+.links a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s}
+.links a.active{color:var(--fg)}
+.links a.active::after{right:0}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:.75rem;padding:.5rem .8rem;border-radius:99px;cursor:pointer}
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 6vw 5rem;max-width:1180px;margin:0 auto}
+.sec{position:relative;z-index:2;padding:7rem 6vw;max-width:1180px;margin:0 auto}
+.label{display:flex;align-items:center;gap:.8rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.16em;color:var(--accent)}
+.label::before{content:'';width:30px;height:1px;background:var(--accent);opacity:.8}
+h1{font-size:clamp(2.4rem,7.5vw,5.6rem);line-height:.98;letter-spacing:-.04em;font-weight:700;margin:1.2rem 0 .9rem}
+h1 .dot{color:var(--accent)}
+.hero h2{font-size:clamp(1.05rem,2.4vw,1.65rem);font-weight:400;letter-spacing:-.02em;max-width:24ch}
+.lead{color:var(--muted);max-width:62ch;margin-top:1.4rem;font-size:1.02rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.45rem .9rem;background:rgba(255,255,255,.02);width:max-content}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.85)}}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'JetBrains Mono',monospace;font-size:.82rem;text-decoration:none;padding:.85rem 1.4rem;border-radius:99px;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.02);transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:rgba(198,255,61,.5)}
+.btn.primary{background:var(--accent);color:#08090b;border-color:var(--accent);font-weight:500}
+.btn.primary:hover{box-shadow:0 12px 40px -12px rgba(198,255,61,.7)}
+.btn.sm{padding:.65rem 1.1rem;font-size:.75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.tags span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem;border-top:1px solid var(--line);padding-top:2rem}
+.stats b{display:block;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em;font-weight:500}
+.stats span{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
+.title{font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.05;letter-spacing:-.03em;margin:1rem 0 .6rem;font-weight:500}
+.sub{color:var(--muted);max-width:52ch}
+.about{display:grid;grid-template-columns:1.35fr .85fr;gap:3rem;margin-top:3rem;align-items:start}
+.prose p{color:var(--muted);margin-bottom:1.1rem;max-width:62ch}
+.prose p:first-child{color:var(--fg);font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.7rem;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-4px);border-color:rgba(198,255,61,.35);box-shadow:0 24px 60px -28px rgba(198,255,61,.35)}
+.code{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);margin-bottom:1.2rem}
+.facts dl div{display:flex;flex-direction:column;gap:.15rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.facts dl div:last-child{border-bottom:none}
+.facts dt{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.facts dd{font-size:.93rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.grid3 .card h3{font-size:1.12rem;letter-spacing:-.01em;margin:.7rem 0 .5rem;font-weight:500}
+.grid3 .card p{color:var(--muted);font-size:.94rem}
+.diamond{color:var(--accent);font-size:.8rem}
+.featured{margin-top:3rem;border-color:rgba(198,255,61,.35);background:linear-gradient(160deg,rgba(198,255,61,.07),rgba(255,255,255,.015) 55%)}
+.deco{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);opacity:.85;line-height:1.8;margin-bottom:1.2rem;white-space:pre-line}
+.meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem}
+.pill{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.08em;padding:.3rem .7rem;border-radius:99px;border:1px solid rgba(198,255,61,.4);color:var(--accent)}
+.pill.alt{border-color:var(--line);color:var(--muted)}
+.featured h3{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;font-weight:500}
+.kicker{color:var(--fg);font-size:.96rem;margin:.3rem 0 1rem}
+.featured p{color:var(--muted);max-width:82ch}
+.note{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);margin-top:1rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:1.4rem}
+.project h3{font-size:1.18rem;margin:.25rem 0 .5rem;font-weight:500;letter-spacing:-.01em}
+.project p{color:var(--muted);font-size:.93rem}
+.phead{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted)}
+.more{margin-top:1rem;background:none;border:none;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.75rem;cursor:pointer;padding:0}
+.detail{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s ease}
+.project.open .detail{max-height:420px;opacity:1;margin-top:.9rem}
+.detail p{color:var(--muted);font-size:.88rem;border-left:1px solid var(--line);padding-left:1rem}
+.marquee{margin-top:2.5rem;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;gap:2.5rem;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.bars{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 3rem;margin-top:2.5rem}
+.bar-row{display:flex;flex-direction:column;gap:.5rem}
+.bar-row header{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--fg)}
+.bar-row header em{color:var(--muted);font-style:normal}
+.bar{height:5px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7fd400);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.timeline{margin-top:3rem;position:relative;padding-left:1.8rem}
+.timeline::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl{position:relative;padding-bottom:2.4rem}
+.tl::before{content:'';position:absolute;left:-1.8rem;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--accent);box-shadow:0 0 12px rgba(198,255,61,.5)}
+.tl .when{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)}
+.tl h3{font-size:1.03rem;margin:.25rem 0 .15rem;font-weight:500}
+.tl .where{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted)}
+.tl p{color:var(--muted);font-size:.92rem;margin-top:.5rem;max-width:70ch}
+.tl .done{display:inline-block;margin-top:.6rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--accent);border:1px solid rgba(198,255,61,.4);border-radius:99px;padding:.2rem .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.2rem}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.45rem .9rem;background:rgba(255,255,255,.02);transition:color .3s,border-color .3s,transform .3s}
+.chips span:hover{color:var(--fg);border-color:rgba(198,255,61,.4);transform:translateY(-2px)}
+.chips.practice span{color:var(--accent);border-color:rgba(198,255,61,.25)}
+.contact h2{font-size:clamp(2.1rem,6vw,4rem);letter-spacing:-.04em;line-height:1.02;margin-top:1rem;font-weight:500}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:2rem}
+.info span{display:block;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+.info a,.info p{color:var(--fg);text-decoration:none;font-size:.9rem;word-break:break-word}
+.copy{background:none;border:1px solid var(--line);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.66rem;border-radius:99px;padding:.2rem .55rem;margin-left:.4rem;cursor:pointer}
+footer{position:relative;z-index:2;padding:3rem 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+.menu{display:block}
+.links{position:fixed;top:66px;right:6vw;left:6vw;flex-direction:column;gap:.2rem;background:rgba(8,9,11,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:1rem;display:none}
+.links.open{display:flex}
+.links a{padding:.6rem .4rem}
+.about,.grid3,.grid2,.info,.bars{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}
+.sec{padding:4.5rem 6vw}
+.hero{padding:7.5rem 6vw 4rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class='progress'><span id='bar'></span></div>
+<div class='glow a' data-speed='0.12'></div>
+<div class='glow b' data-speed='0.06'></div>
+<div class='cursor' id='cursor'></div>
+
+<header class='nav' id='nav'>
+  <a class='logo' href='#top'>breno.dev</a>
+  <button class='menu' id='menu' aria-label='abrir menu'>menu</button>
+  <nav class='links' id='links'>
+    <a href='#sobre'>sobre</a>
+    <a href='#oque-faco'>o que faço</a>
+    <a href='#projetos'>projetos</a>
+    <a href='#stack'>stack</a>
+    <a href='#trajetoria'>trajetória</a>
+    <a href='#certificacoes'>certificações</a>
+    <a href='#contato'>contato</a>
+  </nav>
+</header>
+
+<main id='top'>
+
+<section class='hero'>
+  <div class='badge reveal'><i></i>disponível para novos projetos</div>
+  <h1 class='reveal'>breno dolcinotti<span class='dot'>.</span></h1>
+  <h2 class='reveal'>desenvolvo sistemas, dados e automações — do código ao deploy.</h2>
+  <p class='lead reveal'>Analista e desenvolvedor de sistemas, formado pela Faculdade de Tecnologia Senai Antonio Adolpho Lobbe, construindo aplicações web, análise de dados e projetos de IA e IoT do zero, da primeira linha de código até a aplicação rodando em produção. Sou de São Carlos – SP.</p>
+  <div class='cta reveal'>
+    <a class='btn primary' href='#projetos'>ver projetos →</a>
+    <a class='btn' href='#contato'>falar comigo</a>
+  </div>
+  <div class='tags reveal'><span>Python</span><span>Java</span><span>Spring Boot</span><span>React</span><span>PostgreSQL</span><span>Docker</span><span>TensorFlow Lite</span><span>Arduino</span></div>
+  <div class='stats reveal'>
+    <div><b><span data-count='7'>0</span>+</b><span>projetos desenvolvidos</span></div>
+    <div><b><span data-count='17'>0</span>+</b><span>certificações</span></div>
+    <div><b><span data-count='2'>0</span></b><span>anos de formação técnica</span></div>
+    <div><b><span data-count='1'>0</span></b><span>iniciação científica · cibersegurança</span></div>
+  </div>
+</section>
+
+<section class='sec' id='sobre'>
+  <div class='label reveal'>sobre</div>
+  <h2 class='title reveal'>quem está por trás do código</h2>
+  <p class='sub reveal'>Um pouco da minha base técnica e do que me move hoje.</p>
+  <div class='about'>
+    <div class='prose reveal'>
+      <p>Sou um analista e desenvolvedor de sistemas, formado em Análise e Desenvolvimento de Sistemas pela Faculdade de Tecnologia Senai Antonio Adolpho Lobbe de São Carlos, com base sólida em eletrônica e automação industrial. Antes de migrar de vez para o software, passei pelo chão de fábrica, e isso moldou a forma como eu penso sistemas: com atenção a processos, dados confiáveis e a coisas que precisam funcionar de verdade.</p>
+      <p>Hoje me dedico ao desenvolvimento de sistemas web, análise de dados, inteligência artificial e IoT. Gosto de projetos que conectam o mundo físico ao digital, de um sensor numa linha de produção até um dashboard que ajuda alguém a decidir melhor.</p>
+      <p>Estou sempre estudando, construindo protótipos e aprendendo com quem já passou pelo problema antes. Se você tem uma ideia que precisa sair do papel, vamos conversar.</p>
+    </div>
+    <aside class='card facts reveal'>
+      <div class='code'>// dados rápidos</div>
+      <dl>
+        <div><dt>localização</dt><dd>São Carlos – SP</dd></div>
+        <div><dt>formação</dt><dd>Análise e Desenvolvimento de Sistemas — Faculdade de Tecnologia Senai Antonio Adolpho Lobbe, São Carlos</dd></div>
+        <div><dt>idiomas</dt><dd>inglês intermediário</dd></div>
+        <div><dt>foco</dt><dd>sistemas · dados · IA</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class='sec' id='oque-faco'>
+  <div class='label reveal'>o que eu faço</div>
+  <h2 class='title reveal'>três frentes, um mesmo fio</h2>
+  <p class='sub reveal'>Do software à fábrica: cada área alimenta a outra.</p>
+  <div class='grid3'>
+    <article class='card reveal'>
+      <div class='diamond'>◆</div>
+      <h3>sistemas e aplicações</h3>
+      <p>Aplicações web full stack com React, Java/Spring Boot e Python, bancos MySQL e PostgreSQL e containers com Docker. Do layout ao deploy.</p>
+      <div class='tags'><span>React</span><span>Spring Boot</span><span>Docker</span></div>
+    </article>
+    <article class='card reveal'>
+      <div class='diamond'>◆</div>
+      <h3>dados e IA</h3>
+      <p>Análise com Python e Power BI, modelos de visão computacional com TensorFlow Lite, projetos de IoT com Arduino e CLPs Siemens (TIA Portal) e projetos de iniciação científica em cibersegurança.</p>
+      <div class='tags'><span>Python</span><span>Power BI</span><span>TensorFlow Lite</span></div>
+    </article>
+    <article class='card reveal'>
+      <div class='diamond'>◆</div>
+      <h3>automação e indústria</h3>
+      <p>Programação de CLP, painéis elétricos, manutenção e projetos de automação industrial. A ponte entre software e o chão de fábrica.</p>
+      <div class='tags'><span>CLP Siemens</span><span>Painéis</span><span>Manutenção</span></div>
+    </article>
+  </div>
+</section>
+
+<section class='sec' id='projetos'>
+  <div class='label reveal'>projetos</div>
+  <h2 class='title reveal'>trabalhos selecionados</h2>
+  <p class='sub reveal'>Clique em um projeto para ver o detalhe expandido abaixo.</p>
+
+  <article class='card featured reveal'>
+    <div class='deco'>CIA · ASLR · KASLR · eBPF
+manual interativo + assistente IA</div>
+    <div class='meta'><span class='pill'>iniciação científica</span><span class='pill alt'>cibersegurança</span></div>
+    <h3>Plataforma educacional de cibersegurança</h3>
+    <p class='kicker'>manual interativo avançado com assistente virtual inteligente</p>
+    <p>Plataforma educacional interativa sobre cibersegurança e arquitetura de sistemas operacionais, desenvolvida como projeto de iniciação científica. Em vez de um manual estático, funciona como um manual interativo avançado: traduz conceitos complexos de cibersegurança, isolamento de memória e escalonamento de processos em módulos acessíveis, e traz um assistente virtual com IA integrado para responder dúvidas em tempo real sobre os artigos acadêmicos e documentações técnicas. Módulos: fundamentos (tríade CIA, engenharia social e identidade digital), cenário de ameaças (phishing, malwares e vazamento de dados), boas práticas (gestão de senhas, MFA e navegação segura), cibersegurança em sistemas (isolamento de processos, gerência de permissões e controle de memória virtual com ASLR e KASLR) e defesa e ataque moderno (antivírus no kernel com eBPF e AMSI, e vetores de injeção em processos nativos).</p>
+    <div class='note'>apresentado no evento UniSenai 2026</div>
+    <div class='tags'><span>React</span><span>Python</span><span>Flask</span><span>Rasa</span><span>Docker</span><span>NLP</span><span>cibersegurança</span></div>
+    <div class='cta'><a class='btn primary sm' href='https://github.com/brenodolcinotti/iniciacao-cientifica-ciberseguranca' target='_blank' rel='noopener'>ver repositório ↗</a></div>
+  </article>
+
+  <div class='grid2'>
+    <article class='card project reveal'>
+      <div class='deco'>const editor = new Legenda({ format: 'shorts' });
+await editor.transcrever(video);
+planos: Free · Plus · Pro · Ultra</div>
+      <div class='phead'><span>◆ · web</span><span>2025</span></div>
+      <h3>Estúdio Picotee</h3>
+      <p>Plataforma web de edição e legendagem automática de vídeos para Shorts, TikTok e Reels, com planos Free, Plus, Pro e Ultra.</p>
+      <div class='tags'><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span></div>
+      <button class='more'>ver detalhe →</button>
+      <div class='detail'><p>Plataforma própria, disponível em picotee.com.br, com corte automático de vídeo, geração de legendas e planos Free, Plus, Pro e Ultra.</p></div>
+    </article>
+
+    <article class='card project reveal'>
+      <div class='deco'>peca.capturar() → modelo.inferir()
+status: OK · NOK · REVISAR
+iot.publicar('linha-03')</div>
+      <div class='phead'><span>◆ · IA + IoT</span><span>2025</span></div>
+      <h3>Inspeção de peças com IA e IoT</h3>
+      <p>Sistema automatizado de inspeção de peças com visão computacional e IoT, integrando um app mobile para acompanhamento.</p>
+      <div class='tags'><span>Java</span><span>Spring Boot</span><span>Python</span><span>TensorFlow Lite</span><span>React Native</span><span>Docker</span></div>
+      <button class='more'>ver detalhe →</button>
+      <div class='detail'><p>Captura da peça, inferência do modelo de visão computacional e publicação do resultado via IoT, com app mobile em React Native para acompanhar a linha.</p></div>
+    </article>
+
+    <article class='card project reveal'>
+      <div class='deco'>trojan  → disfarce · entrega
+backdoor → acesso persistente</div>
+      <div class='phead'><span>◆ · pesquisa</span><span>cibersegurança</span></div>
+      <h3>Atlas de Ameaças Cibernéticas</h3>
+      <p>Análise comparativa de Trojan e Backdoor, em dupla com Anna Karolina Dantas dos Santos.</p>
+      <div class='tags'><span>cibersegurança</span><span>trojan</span><span>backdoor</span><span>html, css e javascript</span></div>
+      <div class='cta'><a class='btn sm' href='https://github.com/brenodolcinotti/ameacas_ciberneticas_trojan_backdoor' target='_blank' rel='noopener'>ver repositório ↗</a></div>
+    </article>
+
+    <article class='card project reveal'>
+      <div class='deco'>GET /produtos?categoria=12
+POST /categorias
+JOIN produto → categoria</div>
+      <div class='phead'><span>◆ · sistemas</span><span>2025</span></div>
+      <h3>Gerenciador de produtos e categorias</h3>
+      <p>Sistema de gestão com CRUD completo e relacionamento entre produtos e categorias.</p>
+      <div class='tags'><span>React</span><span>Java</span><span>MySQL</span></div>
+      <button class='more'>ver detalhe →</button>
+      <div class='detail'><p>API com CRUD completo de produtos e categorias, relacionamento entre as entidades e interface em React para cadastro e consulta.</p></div>
+    </article>
+
+    <article class='card project reveal'>
+      <div class='deco'>livros.cadastrar(titulo, autor)
+emprestimo.registrar(leitor)
+disponivel: true</div>
+      <div class='phead'><span>◆ · web</span><span>2024</span></div>
+      <h3>Sistema de biblioteca</h3>
+      <p>Aplicação para gerenciamento do acervo de livros, com cadastro, busca e controle de empréstimos.</p>
+      <div class='tags'><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Java</span></div>
+      <button class='more'>ver detalhe →</button>
+      <div class='detail'><p>Cadastro do acervo, busca de títulos e controle de empréstimos, com back-end em Java e interface em HTML, CSS e JavaScript.</p></div>
+    </article>
+
+    <article class='card project reveal'>
+      <div class='deco'>gerarSenha({ tamanho: 16 })
+entropia: alta
+copiar()</div>
+      <div class='phead'><span>◆ · utilitário</span><span>2024</span></div>
+      <h3>Gerador de senhas</h3>
+      <p>Site utilitário com geração automática de senhas seguras, com tamanho e tipos de caracteres configuráveis.</p>
+      <div class='tags'><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <button class='more'>ver detalhe →</button>
+      <div class='detail'><p>Ferramenta simples e direta: define o tamanho e os tipos de caracteres e gera a senha na hora, com botão de copiar.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class='sec' id='stack'>
+  <div class='label reveal'>stack</div>
+  <h2 class='title reveal'>o que eu uso no dia a dia</h2>
+  <p class='sub reveal'>Proficiência honesta: o que domino, o que uso com segurança e o que ainda estou desenvolvendo.</p>
+  <div class='marquee reveal'><div class='track'><span>Python</span><span>Java</span><span>Spring Boot</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>TensorFlow Lite</span><span>Power BI</span><span>Excel</span><span>Git</span><span>Arduino</span><span>CLP Siemens TIA Portal</span><span>IoT</span><span>Python</span><span>Java</span><span>Spring Boot</span><span>React</span><span>React Native</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span><span>TensorFlow Lite</span><span>Power BI</span><span>Excel</span><span>Git</span><span>Arduino</span><span>CLP Siemens TIA Portal</span><span>IoT</span></div></div>
+  <div class='bars reveal'>
+    <div class='bar-row' data-level='90'><header><span>Python</span><em>avançado</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='68'><header><span>Java + Spring Boot</span><em>intermediário</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='68'><header><span>JavaScript / HTML / CSS</span><em>intermediário</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='66'><header><span>React</span><em>intermediário</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='66'><header><span>MySQL / PostgreSQL</span><em>intermediário</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='64'><header><span>Power BI &amp; Excel</span><em>intermediário</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='88'><header><span>CLP Siemens (TIA Portal)</span><em>avançado</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='42'><header><span>Docker</span><em>em evolução</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='40'><header><span>TensorFlow Lite</span><em>em evolução</em></header><div class='bar'><i></i></div></div>
+    <div class='bar-row' data-level='40'><header><span>React Native</span><em>em evolução</em></header><div class='bar'><i></i></div></div>
+  </div>
+</section>
+
+<section class='sec' id='trajetoria'>
+  <div class='label reveal'>trajetória</div>
+  <h2 class='title reveal'>do chão de fábrica ao código</h2>
+  <p class='sub reveal'>Formação técnica e experiência prática, em ordem cronológica.</p>
+  <div class='timeline'>
+    <div class='tl reveal'>
+      <div class='when'>2025 — 2026</div>
+      <h3>análise e desenvolvimento de sistemas</h3>
+      <div class='where'>Faculdade de Tecnologia Senai Antonio Adolpho Lobbe de São Carlos</div>
+      <p>Formação superior concluída, com foco em desenvolvimento web, banco de dados, dados e projetos de IA e IoT.</p>
+      <span class='done'>concluído</span>
+    </div>
+    <div class='tl reveal'>
+      <div class='when'>jan/25 — mar/26</div>
+      <h3>operador de produção</h3>
+      <div class='where'>MMOptics · São Carlos</div>
+      <p>Produção de equipamentos para a área de saúde e estética, com atenção a processo, qualidade e rastreabilidade.</p>
+    </div>
+    <div class='tl reveal'>
+      <div class='when'>2023 — 2024</div>
+      <h3>eletricista de manutenção eletroeletrônica</h3>
+      <div class='where'>Senai São Carlos · formação profissionalizante</div>
+      <p>Base em eletrônica, automação industrial, painéis elétricos, CLP SIMATIC S7-300, Arduino, inversores de frequência e manutenção preventiva, preditiva e corretiva. Prática com CADe SIMU.</p>
+    </div>
+    <div class='tl reveal'>
+      <div class='when'>2022</div>
+      <h3>ensino médio</h3>
+      <div class='where'>Anglo Taubaté</div>
+      <p>Conclusão do ensino médio, período em que descobri o interesse por tecnologia e lógica.</p>
+    </div>
+  </div>
+</section>
+
+<section class='sec' id='certificacoes'>
+  <div class='label reveal'>certificações</div>
+  <h2 class='title reveal'>formação contínua</h2>
+  <p class='sub reveal'>Cursos e certificações que complementam a formação técnica.</p>
+  <div class='chips reveal'>
+    <span>UNISENAI – Senai</span><span>CLP Siemens TIA Portal Avançado</span><span>CLP Siemens TIA Portal</span><span>Acionamento eletrônico de máquinas elétricas</span><span>Excel básico</span><span>Python – Hashtag Treinamentos</span><span>Power BI – Hashtag Treinamentos</span><span>Privacidade e proteção de dados (LGPD)</span><span>Ética na inteligência artificial</span><span>Desvendando a indústria 4.0</span><span>Desvendando o 5G</span><span>Desvendando o ESG</span><span>Economia circular</span><span>Segurança no trabalho</span><span>Finanças pessoais</span><span>Preparação para o mundo do trabalho</span><span>Mudanças e escolhas – Sebrae</span>
+  </div>
+  <div class='chips practice reveal'>
+    <span>painéis elétricos</span><span>CLP SIMATIC S7-300</span><span>Arduino</span><span>inversores de frequência</span><span>manutenção preventiva / preditiva / corretiva</span><span>CADe SIMU</span>
+  </div>
+</section>
+
+<section class='sec contact' id='contato'>
+  <div class='label reveal'>contato</div>
+  <h2 class='reveal'>vamos construir algo juntos?</h2>
+  <div class='cta reveal'>
+    <a class='btn primary' href='mailto:brenodolcinotti@gmail.com'>enviar e-mail →</a>
+    <a class='btn' href='https://www.linkedin.com/in/breno-dolcinotti-083a47331' target='_blank' rel='noopener'>linkedin</a>
+    <a class='btn' href='https://github.com/brenodolcinotti' target='_blank' rel='noopener'>github</a>
+  </div>
+  <div class='info reveal'>
+    <div><span>e-mail</span><p>brenodolcinotti@gmail.com<button class='copy' id='copy'>copiar</button></p></div>
+    <div><span>whatsapp</span><a href='https://wa.me/5512996815548' target='_blank' rel='noopener'>+55 12 99681-5548</a></div>
+    <div><span>localização</span><p>São Carlos – SP</p></div>
+    <div><span>disponibilidade</span><p>novos projetos</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>breno dolcinotti · 2026</span>
+  <span>feito com código</span>
+</footer>
+
+<script>
+const nav=document.getElementById('nav'),bar=document.getElementById('bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?(y/h)*100:0)+'%';
+  nav.classList.toggle('scrolled',y>40);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>{if(reduce){el.classList.add('in')}else{io.observe(el)}});
+
+const bo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=e.target.querySelector('i');i.style.width=(e.target.dataset.level||0)+'%';bo.unobserve(e.target)}})},{threshold:.35});
+document.querySelectorAll('.bar-row').forEach(r=>bo.observe(r));
+
+const co=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=+el.dataset.count;let s=null;
+  const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/900,1);el.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(step)};
+  if(reduce){el.textContent=t}else{requestAnimationFrame(step)}
+  co.unobserve(el)}})},{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+const links=[...document.querySelectorAll('.links a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const ao=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>ao.observe(s));
+
+const cur=document.getElementById('cursor');
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+const glows=[...document.querySelectorAll('.glow')];
+function loop(){
+  cx+=(mx-cx)*.1;cy+=(my-cy)*.1;
+  cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)';
+  const y=scrollY;
+  glows.forEach(g=>{g.style.transform='translateY('+(y*(+g.dataset.speed||0))+'px)'});
+  requestAnimationFrame(loop);
+}
+if(!reduce){requestAnimationFrame(loop)}
+
+document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{
+  const c=b.closest('.project');
+  c.classList.toggle('open');
+  b.textContent=c.classList.contains('open')?'fechar detalhe ↑':'ver detalhe →';
+}));
+
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('brenodolcinotti@gmail.com');cp.textContent='copiado';setTimeout(()=>cp.textContent='copiar',1600)}
+  catch(e){cp.textContent='copie manualmente'}
+});
+
+const mb=document.getElementById('menu'),lk=document.getElementById('links');
+mb.addEventListener('click',()=>lk.classList.toggle('open'));
+lk.addEventListener('click',e=>{if(e.target.tagName==='A')lk.classList.remove('open')});
+</script>
+</body>
+</html>
